@@ -1,0 +1,11 @@
+# Cartelle di sistema da ignorare
+.antigravity/
+.aws/
+.cache/
+.bash_history
+.vscode/
+
+# File di sistema
+*.log
+.DS_Store
+Thumbs.db

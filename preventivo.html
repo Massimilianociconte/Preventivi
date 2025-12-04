@@ -1,0 +1,858 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Preventivo E-commerce - Web Novis</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Noto+Sans+TC:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #6366f1;
+            --primary-light: #818cf8;
+            --primary-dark: #4f46e5;
+            --accent: #f59e0b;
+            --accent-light: #fbbf24;
+            --bg-dark: #0a0a0f;
+            --bg-card: #111118;
+            --bg-card-hover: #18181f;
+            --text: #e2e8f0;
+            --text-muted: #94a3b8;
+            --text-light: #64748b;
+            --border: #1e1e2e;
+            --success: #10b981;
+            --error: #ef4444;
+            --gradient: linear-gradient(135deg, #6366f1 0%, #8b5cf6 50%, #a855f7 100%);
+            --gradient-accent: linear-gradient(135deg, #f59e0b 0%, #fbbf24 100%);
+            --glow: 0 0 40px rgba(99, 102, 241, 0.3);
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Inter', 'Noto Sans TC', sans-serif;
+            background: var(--bg-dark);
+            color: var(--text);
+            line-height: 1.7;
+            min-height: 100vh;
+        }
+        .container { max-width: 1000px; margin: 0 auto; padding: 20px; }
+        
+        /* Language Selector */
+        .lang-selector {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 1000;
+            display: flex;
+            gap: 6px;
+            background: var(--bg-card);
+            padding: 6px;
+            border-radius: 50px;
+            box-shadow: var(--glow);
+            border: 1px solid var(--border);
+        }
+        .lang-btn {
+            padding: 10px 16px;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: 500;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+            background: transparent;
+            color: var(--text-muted);
+        }
+        .lang-btn:hover { background: var(--bg-card-hover); color: var(--text); }
+        .lang-btn.active { background: var(--gradient); color: white; }
+        
+        /* Header */
+        header {
+            background: linear-gradient(180deg, var(--bg-card) 0%, var(--bg-dark) 100%);
+            padding: 50px 20px 60px;
+            text-align: center;
+            margin-bottom: 40px;
+            border-bottom: 1px solid var(--border);
+            position: relative;
+            overflow: hidden;
+        }
+        header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(99, 102, 241, 0.15) 0%, transparent 70%);
+            pointer-events: none;
+        }
+        .logo-img {
+            height: 60px;
+            margin-bottom: 20px;
+            filter: drop-shadow(0 0 20px rgba(99, 102, 241, 0.4));
+        }
+        header h1 {
+            font-size: 1.6rem;
+            font-weight: 400;
+            color: var(--text-muted);
+            position: relative;
+        }
+        header h1 span {
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-weight: 600;
+        }
+        
+        /* Cards */
+        .card {
+            background: var(--bg-card);
+            border-radius: 16px;
+            padding: 30px;
+            margin-bottom: 25px;
+            border: 1px solid var(--border);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: var(--gradient);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        .card:hover {
+            background: var(--bg-card-hover);
+            border-color: rgba(99, 102, 241, 0.3);
+            box-shadow: var(--glow);
+        }
+        .card:hover::before { opacity: 1; }
+        
+        .card-title {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: var(--text);
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .card-title::before {
+            content: '';
+            width: 10px;
+            height: 10px;
+            background: var(--gradient);
+            border-radius: 50%;
+            box-shadow: 0 0 10px var(--primary);
+        }
+        
+        /* Tables */
+        table { width: 100%; border-collapse: collapse; margin: 15px 0; }
+        th, td { padding: 14px 16px; text-align: left; border-bottom: 1px solid var(--border); }
+        th { background: rgba(99, 102, 241, 0.1); font-weight: 600; color: var(--primary-light); }
+        tr:hover { background: rgba(99, 102, 241, 0.05); }
+        td { color: var(--text-muted); }
+        
+        /* Lists */
+        ul { list-style: none; padding-left: 0; }
+        li { padding: 12px 0; padding-left: 30px; position: relative; color: var(--text-muted); }
+        li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: var(--success);
+            font-weight: bold;
+        }
+        li strong { color: var(--text); }
+        
+        /* Subsections */
+        .subsection { margin: 25px 0; }
+        .subsection h3 {
+            font-size: 1.05rem;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+        
+        /* Price Box */
+        .price-box {
+            background: var(--gradient);
+            text-align: center;
+            padding: 45px;
+            border-radius: 16px;
+            margin: 30px 0;
+            position: relative;
+            overflow: hidden;
+            box-shadow: var(--glow);
+        }
+        .price-box::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 50%);
+            pointer-events: none;
+        }
+        .price { font-size: 3.2rem; font-weight: 700; color: white; position: relative; }
+        .price-note { opacity: 0.9; margin-top: 10px; color: rgba(255,255,255,0.9); position: relative; }
+        
+        /* Payment Grid */
+        .payment-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+            margin: 25px 0;
+        }
+        .payment-item {
+            background: var(--bg-dark);
+            padding: 28px;
+            border-radius: 12px;
+            text-align: center;
+            border: 1px solid var(--border);
+            transition: all 0.3s ease;
+        }
+        .payment-item:hover {
+            border-color: var(--primary);
+            box-shadow: 0 0 20px rgba(99, 102, 241, 0.2);
+        }
+        .payment-item strong {
+            font-size: 1.6rem;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            display: block;
+            margin-bottom: 10px;
+        }
+        .payment-item span { color: var(--text-muted); }
+        
+        /* Signature Section */
+        .signature-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin-top: 30px;
+        }
+        .signature-box {
+            background: var(--bg-dark);
+            padding: 28px;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+        }
+        .signature-box h4 {
+            color: var(--primary-light);
+            margin-bottom: 20px;
+            font-size: 1rem;
+        }
+        .signature-line {
+            border-bottom: 1px dashed var(--text-light);
+            padding: 14px 0;
+            margin: 8px 0;
+            min-height: 42px;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+        
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 50px 20px;
+            background: var(--bg-card);
+            margin-top: 40px;
+            border-top: 1px solid var(--border);
+        }
+        footer p { color: var(--text-muted); margin: 8px 0; }
+        footer a {
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-decoration: none;
+            font-weight: 500;
+        }
+        footer strong { color: var(--text); }
+        
+        /* Excluded items */
+        .excluded li::before { content: '✗'; color: var(--error); }
+        
+        /* Highlight box */
+        .highlight {
+            background: linear-gradient(135deg, rgba(245, 158, 11, 0.15) 0%, rgba(251, 191, 36, 0.1) 100%);
+            border-left: 3px solid var(--accent);
+            padding: 20px;
+            border-radius: 0 8px 8px 0;
+            margin: 18px 0;
+        }
+        .highlight strong { color: var(--accent-light); }
+        
+        /* Code block */
+        code {
+            background: var(--bg-dark);
+            color: var(--primary-light);
+            padding: 10px 16px;
+            border-radius: 8px;
+            font-family: 'Fira Code', monospace;
+            display: inline-block;
+            margin: 12px 0;
+            border: 1px solid var(--border);
+            font-size: 0.9rem;
+        }
+        
+        /* Language content */
+        [data-lang] { display: none; }
+        [data-lang].active { display: block; }
+        
+        /* Paragraph styling */
+        p { color: var(--text-muted); margin: 12px 0; }
+        p strong { color: var(--text); }
+        
+        /* Section title h3 */
+        .card > h3 {
+            color: var(--text);
+            font-size: 1rem;
+            margin: 20px 0 15px;
+        }
+        
+        @media (max-width: 768px) {
+            .signature-grid { grid-template-columns: 1fr; }
+            .lang-selector { position: static; margin: 0 auto 20px; justify-content: center; width: fit-content; }
+            header { padding: 30px 20px 40px; }
+            .logo-img { height: 50px; }
+            .price { font-size: 2.5rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="lang-selector">
+        <button class="lang-btn active" onclick="setLang('it')">🇮🇹 Italiano</button>
+        <button class="lang-btn" onclick="setLang('en')">🇬🇧 English</button>
+        <button class="lang-btn" onclick="setLang('zh')">🇹🇼 繁體中文</button>
+    </div>
+
+    <!-- ITALIAN VERSION -->
+    <div data-lang="it" class="active">
+        <header>
+            <img src="logo.png" alt="Web Novis Logo" class="logo-img">
+            <h1>Preventivo Base per <span>Progetto E-commerce</span></h1>
+        </header>
+        <div class="container">
+            <div class="card">
+                <h2 class="card-title">1. Dati Generali</h2>
+                <table>
+                    <tr><th>Voce</th><th>Dettaglio</th></tr>
+                    <tr><td>Cliente</td><td>[NOME AZIENDA CLIENTE]</td></tr>
+                    <tr><td>Preventivo N°</td><td>WN-2024-[NUMERO]</td></tr>
+                    <tr><td>Data Emissione</td><td>[DATA]</td></tr>
+                    <tr><td>Validità Preventivo</td><td>30 giorni dalla data di emissione</td></tr>
+                    <tr><td>Referente Web Novis</td><td>[NOME REFERENTE], webnovis.info@gmail.com, (+39) 380 264 7367</td></tr>
+                </table>
+            </div>
+
+            <div class="card">
+                <h2 class="card-title">2. Analisi del Contesto e Valore Proposto</h2>
+                <div class="highlight">
+                    <strong>Per aziende cinese-italiane con volumi elevati e partner come Brico:</strong>
+                </div>
+                <p>Il progetto non è solo un sito web, ma un <strong>sistema strategico di vendita e gestione</strong> pensato per aziende con stock ampio e collaborazioni B2B importanti.</p>
+                <ul>
+                    <li><strong>Punta all'efficienza operativa:</strong> Sincronizzazione dati e CMS robusto riducono gli errori e il tempo di gestione.</li>
+                    <li><strong>Migliora l'esperienza professionale del cliente B2B:</strong> Carrello, wishlist e richiesta d'ordine strutturata facilitano gli acquisti ripetuti.</li>
+                    <li><strong>Rafforza l'immagine aziendale in Italia:</strong> Un e-commerce performante, professionale e responsive dimostra affidabilità.</li>
+                    <li><strong>Fornisce controllo e insight:</strong> Analytics di base e gestione sconti permettono decisioni informate.</li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <h2 class="card-title">3. Descrizione Dettagliata del Progetto</h2>
+                
+                <div class="subsection">
+                    <h3>3.1. Piattaforma E-commerce Personalizzata</h3>
+                    <ul>
+                        <li><strong>Sistema di Autenticazione Sicuro (Email e Google):</strong> Registrazione/login per utenti B2B tramite email/password e autenticazione sociale con Google.</li>
+                        <li><strong>Gestione Carrello e Wishlist Avanzata:</strong> Aggiunta/rimozione prodotti, salvataggio sessioni, sincronizzazione tra dispositivi.</li>
+                        <li><strong>Flusso d'Ordine Professionale (B2B):</strong> Sistema di "Richiesta d'Offerta/Ordine" con generazione PDF strutturato automatica.</li>
+                        <li><strong>Design Responsive e Professionale:</strong> Progettazione focalizzata su tablet e desktop con compatibilità base mobile.</li>
+                    </ul>
+                </div>
+
+                <div class="subsection">
+                    <h3>3.2. Pannello di Amministrazione (CMS) Personalizzato</h3>
+                    <ul>
+                        <li><strong>Gestione Catalogo Completa:</strong> Creazione, modifica, cancellazione prodotti con campi personalizzabili.</li>
+                        <li><strong>Importazione Prodotti Massiva:</strong> Caricamento iniziale di fino a 100 prodotti da file Excel, CSV, JSON.</li>
+                        <li><strong>Supplemento per volumi maggiori:</strong> + € 300,00 per importazione di lotti tra 101 e 200 prodotti.</li>
+                        <li><strong>Gestione Promozioni:</strong> Creazione di regole sconto applicabili a categorie, prodotti o clienti.</li>
+                        <li><strong>Dashboard Analytics Essenziale:</strong> Monitoraggio utenti, richieste d'ordine, prodotti più visualizzati.</li>
+                    </ul>
+                </div>
+
+                <div class="subsection">
+                    <h3>3.3. Infrastruttura Tecnica Solida (Supabase)</h3>
+                    <ul>
+                        <li><strong>Database Sicuro e Scalabile:</strong> Configurazione su Supabase con Row Level Security (RLS) integrata.</li>
+                        <li><strong>Autenticazione Gestita:</strong> Sistema di login/registrazione pronto e sicuro.</li>
+                        <li><strong>Sincronizzazione in Tempo Reale:</strong> Aggiornamenti immediati dal CMS al frontend.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="card">
+                <h2 class="card-title">4. Servizi Inclusi & Esclusioni</h2>
+                <div class="subsection">
+                    <h3>✅ INCLUSI:</h3>
+                    <ul>
+                        <li>Sviluppo completo come descritto</li>
+                        <li>Documentazione Tecnica</li>
+                        <li><strong>Garanzia di Assistenza:</strong> 30 giorni post-lancio per bug fixing</li>
+                    </ul>
+                </div>
+                <div class="subsection">
+                    <h3>❌ ESCLUSI ESPLICITAMENTE:</h3>
+                    <ul class="excluded">
+                        <li>Costi di acquisto dominio</li>
+                        <li>Costi di hosting e/o piano Pro di Supabase (€ 25/mese)</li>
+                        <li>Inserimento prodotti oltre il lotto iniziale (100)</li>
+                        <li>Manutenzione ordinaria oltre i 30 giorni dal lancio</li>
+                        <li>Qualsiasi attività non descritta nella sezione 3</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="card">
+                <h2 class="card-title">5. Investimento e Condizioni</h2>
+                <div class="price-box">
+                    <div class="price">€ 6.000,00</div>
+                    <div class="price-note">+ IVA (se applicabile)</div>
+                </div>
+                <h3>Modalità di Pagamento:</h3>
+                <div class="payment-grid">
+                    <div class="payment-item">
+                        <strong>€ 3.000</strong>
+                        <span>50% all'accordo e firma del preventivo</span>
+                    </div>
+                    <div class="payment-item">
+                        <strong>€ 3.000</strong>
+                        <span>50% al collaudo finale e prima del lancio</span>
+                    </div>
+                </div>
+                <div class="highlight">
+                    <strong>Tempi di Realizzazione:</strong> Massimo <strong>6 settimane</strong> dalla firma e versamento dell'acconto.
+                </div>
+            </div>
+
+            <div class="card">
+                <h2 class="card-title">6. Diritti di Autore, Proprietà e Gestione Tecnica</h2>
+                <div class="subsection">
+                    <h3>6.1 Paternità, Proprietà del Codice e Consegna</h3>
+                    <p>Il sito web sviluppato è una creazione originale di Web Novis, che ne detiene la paternità intellettuale. Il codice sorgente completo sarà di esclusiva proprietà del Cliente.</p>
+                </div>
+                <div class="subsection">
+                    <h3>6.2 Licenza d'Uso e Modifiche del Cliente</h3>
+                    <p>Il Cliente ha il pieno diritto di utilizzare, modificare e manutenere il codice sorgente per il proprio business.</p>
+                </div>
+                <div class="subsection">
+                    <h3>6.3 Obbligo di Riconoscimento Inderogabile</h3>
+                    <p>Il Cliente deve mantenere sempre visibile nel footer:</p>
+                    <code>Creato da &lt;a href="https://www.webnovis.com"&gt;webnovis.com&lt;/a&gt;</code>
+                </div>
+                <div class="subsection">
+                    <h3>6.4 Gestione Tecnica e Cambio di Gestore</h3>
+                    <p>Web Novis sarà il gestore tecnico del sito. Il Cliente può cambiare gestore in qualsiasi momento.</p>
+                </div>
+                <div class="subsection">
+                    <h3>6.5 Diritto di Sospensione</h3>
+                    <p>Web Novis può sospendere il sito in caso di violazione dell'obbligo di riconoscimento, previo preavviso di 48 ore.</p>
+                </div>
+                <div class="subsection">
+                    <h3>6.6 Diritto di Portfolio</h3>
+                    <p>Web Novis mantiene il diritto di mostrare il progetto nel proprio portfolio professionale.</p>
+                </div>
+            </div>
+
+            <div class="card">
+                <h2 class="card-title">7. Accettazione Preventivo</h2>
+                <p>Con la firma di questo documento, le Parti dichiarano di aver letto, compreso e accettato tutte le condizioni.</p>
+                <div class="signature-grid">
+                    <div class="signature-box">
+                        <h4>Per [NOME AZIENDA CLIENTE]</h4>
+                        <div class="signature-line">Luogo e Data:</div>
+                        <div class="signature-line">Nome e Cognome:</div>
+                        <div class="signature-line">Qualifica/Ruolo:</div>
+                        <div class="signature-line">Firma:</div>
+                    </div>
+                    <div class="signature-box">
+                        <h4>Per Web Novis</h4>
+                        <div class="signature-line">Luogo e Data:</div>
+                        <div class="signature-line">Nome e Cognome:</div>
+                        <div class="signature-line">Qualifica/Ruolo: Titolare/Sviluppatore</div>
+                        <div class="signature-line">Firma:</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <footer>
+            <p><strong>Web Novis</strong> — Sviluppo Soluzioni Digitali su Misura</p>
+            <p>webnovis.info@gmail.com | (+39) 380 264 7367</p>
+            <p>Creato da <a href="https://www.webnovis.com" target="_blank">webnovis.com</a></p>
+        </footer>
+    </div>
+
+    <!-- ENGLISH VERSION -->
+    <div data-lang="en">
+        <header>
+            <img src="logo.png" alt="Web Novis Logo" class="logo-img">
+            <h1>Base Quotation for <span>E-commerce Project</span></h1>
+        </header>
+        <div class="container">
+            <div class="card">
+                <h2 class="card-title">1. General Information</h2>
+                <table>
+                    <tr><th>Item</th><th>Details</th></tr>
+                    <tr><td>Client</td><td>[CLIENT COMPANY NAME]</td></tr>
+                    <tr><td>Quotation No.</td><td>WN-2024-[NUMBER]</td></tr>
+                    <tr><td>Issue Date</td><td>[DATE]</td></tr>
+                    <tr><td>Quotation Validity</td><td>30 days from issue date</td></tr>
+                    <tr><td>Web Novis Contact</td><td>[CONTACT NAME], webnovis.info@gmail.com, (+39) 380 264 7367</td></tr>
+                </table>
+            </div>
+
+            <div class="card">
+                <h2 class="card-title">2. Context Analysis and Value Proposition</h2>
+                <div class="highlight">
+                    <strong>For Chinese-Italian companies with high volumes and partners like Brico:</strong>
+                </div>
+                <p>This project is not just a website, but a <strong>strategic sales and management system</strong> designed for companies with large inventory and important B2B collaborations.</p>
+                <ul>
+                    <li><strong>Aims for operational efficiency:</strong> Data synchronization and robust CMS reduce errors and management time.</li>
+                    <li><strong>Improves B2B customer professional experience:</strong> Cart, wishlist, and structured order requests facilitate repeat purchases.</li>
+                    <li><strong>Strengthens corporate image in Italy:</strong> A performant, professional, and responsive e-commerce demonstrates reliability.</li>
+                    <li><strong>Provides control and insights:</strong> Basic analytics and discount management enable informed decisions.</li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <h2 class="card-title">3. Detailed Project Description</h2>
+                
+                <div class="subsection">
+                    <h3>3.1. Custom E-commerce Platform</h3>
+                    <ul>
+                        <li><strong>Secure Authentication System (Email and Google):</strong> Registration/login for B2B users via email/password and Google social authentication.</li>
+                        <li><strong>Advanced Cart and Wishlist Management:</strong> Add/remove products, session saving, cross-device synchronization.</li>
+                        <li><strong>Professional Order Flow (B2B):</strong> "Quote/Order Request" system with automatic structured PDF generation.</li>
+                        <li><strong>Responsive and Professional Design:</strong> Design focused on tablet and desktop with basic mobile compatibility.</li>
+                    </ul>
+                </div>
+
+                <div class="subsection">
+                    <h3>3.2. Custom Administration Panel (CMS)</h3>
+                    <ul>
+                        <li><strong>Complete Catalog Management:</strong> Create, edit, delete products with customizable fields.</li>
+                        <li><strong>Bulk Product Import:</strong> Initial upload of up to 100 products from Excel, CSV, JSON files.</li>
+                        <li><strong>Supplement for larger volumes:</strong> + € 300.00 for importing batches between 101 and 200 products.</li>
+                        <li><strong>Promotion Management:</strong> Create discount rules applicable to categories, products, or customers.</li>
+                        <li><strong>Essential Analytics Dashboard:</strong> Monitor users, order requests, most viewed products.</li>
+                    </ul>
+                </div>
+
+                <div class="subsection">
+                    <h3>3.3. Solid Technical Infrastructure (Supabase)</h3>
+                    <ul>
+                        <li><strong>Secure and Scalable Database:</strong> Configuration on Supabase with integrated Row Level Security (RLS).</li>
+                        <li><strong>Managed Authentication:</strong> Ready and secure login/registration system.</li>
+                        <li><strong>Real-Time Synchronization:</strong> Immediate updates from CMS to frontend.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="card">
+                <h2 class="card-title">4. Included Services & Exclusions</h2>
+                <div class="subsection">
+                    <h3>✅ INCLUDED:</h3>
+                    <ul>
+                        <li>Complete development as described</li>
+                        <li>Technical Documentation</li>
+                        <li><strong>Support Warranty:</strong> 30 days post-launch for bug fixing</li>
+                    </ul>
+                </div>
+                <div class="subsection">
+                    <h3>❌ EXPLICITLY EXCLUDED:</h3>
+                    <ul class="excluded">
+                        <li>Domain purchase costs</li>
+                        <li>Hosting costs and/or Supabase Pro plan (€ 25/month)</li>
+                        <li>Product insertion beyond initial batch (100)</li>
+                        <li>Ordinary maintenance beyond 30 days from launch</li>
+                        <li>Any activity not described in section 3</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="card">
+                <h2 class="card-title">5. Investment and Conditions</h2>
+                <div class="price-box">
+                    <div class="price">€ 6,000.00</div>
+                    <div class="price-note">+ VAT (if applicable)</div>
+                </div>
+                <h3>Payment Terms:</h3>
+                <div class="payment-grid">
+                    <div class="payment-item">
+                        <strong>€ 3,000</strong>
+                        <span>50% upon agreement and quotation signing</span>
+                    </div>
+                    <div class="payment-item">
+                        <strong>€ 3,000</strong>
+                        <span>50% upon final testing and before launch</span>
+                    </div>
+                </div>
+                <div class="highlight">
+                    <strong>Delivery Time:</strong> Maximum <strong>6 weeks</strong> from signing and deposit payment.
+                </div>
+            </div>
+
+            <div class="card">
+                <h2 class="card-title">6. Copyright, Ownership and Technical Management</h2>
+                <div class="subsection">
+                    <h3>6.1 Authorship, Code Ownership and Delivery</h3>
+                    <p>The developed website is an original creation of Web Novis, which holds intellectual authorship. The complete source code will be the exclusive property of the Client.</p>
+                </div>
+                <div class="subsection">
+                    <h3>6.2 License of Use and Client Modifications</h3>
+                    <p>The Client has full rights to use, modify, and maintain the source code for their business.</p>
+                </div>
+                <div class="subsection">
+                    <h3>6.3 Mandatory Attribution Requirement</h3>
+                    <p>The Client must always keep visible in the footer:</p>
+                    <code>Created by &lt;a href="https://www.webnovis.com"&gt;webnovis.com&lt;/a&gt;</code>
+                </div>
+                <div class="subsection">
+                    <h3>6.4 Technical Management and Provider Change</h3>
+                    <p>Web Novis will be the technical manager of the site. The Client may change provider at any time.</p>
+                </div>
+                <div class="subsection">
+                    <h3>6.5 Right of Suspension</h3>
+                    <p>Web Novis may suspend the site in case of violation of the attribution requirement, with 48 hours notice.</p>
+                </div>
+                <div class="subsection">
+                    <h3>6.6 Portfolio Rights</h3>
+                    <p>Web Novis retains the right to showcase the project in its professional portfolio.</p>
+                </div>
+            </div>
+
+            <div class="card">
+                <h2 class="card-title">7. Quotation Acceptance</h2>
+                <p>By signing this document, the Parties declare that they have read, understood, and accepted all conditions.</p>
+                <div class="signature-grid">
+                    <div class="signature-box">
+                        <h4>For [CLIENT COMPANY NAME]</h4>
+                        <div class="signature-line">Place and Date:</div>
+                        <div class="signature-line">Full Name:</div>
+                        <div class="signature-line">Position/Role:</div>
+                        <div class="signature-line">Signature:</div>
+                    </div>
+                    <div class="signature-box">
+                        <h4>For Web Novis</h4>
+                        <div class="signature-line">Place and Date:</div>
+                        <div class="signature-line">Full Name:</div>
+                        <div class="signature-line">Position/Role: Owner/Developer</div>
+                        <div class="signature-line">Signature:</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <footer>
+            <p><strong>Web Novis</strong> — Custom Digital Solutions Development</p>
+            <p>webnovis.info@gmail.com | (+39) 380 264 7367</p>
+            <p>Created by <a href="https://www.webnovis.com" target="_blank">webnovis.com</a></p>
+        </footer>
+    </div>
+
+    <!-- TRADITIONAL CHINESE VERSION -->
+    <div data-lang="zh">
+        <header>
+            <img src="logo.png" alt="Web Novis Logo" class="logo-img">
+            <h1>電子商務專案<span>基礎報價單</span></h1>
+        </header>
+        <div class="container">
+            <div class="card">
+                <h2 class="card-title">1. 基本資料</h2>
+                <table>
+                    <tr><th>項目</th><th>詳細內容</th></tr>
+                    <tr><td>客戶</td><td>[客戶公司名稱]</td></tr>
+                    <tr><td>報價單編號</td><td>WN-2024-[編號]</td></tr>
+                    <tr><td>開立日期</td><td>[日期]</td></tr>
+                    <tr><td>報價有效期</td><td>自開立日起30天</td></tr>
+                    <tr><td>Web Novis 聯絡人</td><td>[聯絡人姓名], webnovis.info@gmail.com, (+39) 380 264 7367</td></tr>
+                </table>
+            </div>
+
+            <div class="card">
+                <h2 class="card-title">2. 背景分析與價值主張</h2>
+                <div class="highlight">
+                    <strong>針對擁有大量庫存及與Brico等合作夥伴的中義企業：</strong>
+                </div>
+                <p>本專案不僅是一個網站，更是一套專為擁有大量庫存及重要B2B合作關係的企業設計的<strong>策略性銷售與管理系統</strong>。</p>
+                <ul>
+                    <li><strong>追求營運效率：</strong>資料同步與強大的CMS系統可減少錯誤並縮短管理時間。</li>
+                    <li><strong>提升B2B客戶專業體驗：</strong>購物車、願望清單及結構化訂單請求功能可促進重複採購。</li>
+                    <li><strong>強化在義大利的企業形象：</strong>高效能、專業且響應式的電子商務平台展現可靠性。</li>
+                    <li><strong>提供掌控力與洞察力：</strong>基礎分析與折扣管理功能協助做出明智決策。</li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <h2 class="card-title">3. 專案詳細說明</h2>
+                
+                <div class="subsection">
+                    <h3>3.1. 客製化電子商務平台</h3>
+                    <ul>
+                        <li><strong>安全認證系統（電子郵件與Google）：</strong>B2B用戶可透過電子郵件/密碼及Google社群認證進行註冊/登入。</li>
+                        <li><strong>進階購物車與願望清單管理：</strong>新增/移除商品、儲存工作階段、跨裝置同步。</li>
+                        <li><strong>專業訂單流程（B2B）：</strong>「報價/訂單請求」系統，自動產生結構化PDF文件。</li>
+                        <li><strong>響應式專業設計：</strong>以平板電腦和桌上型電腦為主要設計目標，並具備基本行動裝置相容性。</li>
+                    </ul>
+                </div>
+
+                <div class="subsection">
+                    <h3>3.2. 客製化管理後台（CMS）</h3>
+                    <ul>
+                        <li><strong>完整目錄管理：</strong>建立、編輯、刪除商品，支援自訂欄位。</li>
+                        <li><strong>批量商品匯入：</strong>初始可從Excel、CSV、JSON檔案匯入最多100項商品。</li>
+                        <li><strong>大量匯入加價：</strong>匯入101至200項商品需加收€ 300.00。</li>
+                        <li><strong>促銷管理：</strong>建立適用於類別、商品或客戶的折扣規則。</li>
+                        <li><strong>基礎分析儀表板：</strong>監控用戶、訂單請求、最多瀏覽商品。</li>
+                    </ul>
+                </div>
+
+                <div class="subsection">
+                    <h3>3.3. 穩固的技術基礎架構（Supabase）</h3>
+                    <ul>
+                        <li><strong>安全且可擴展的資料庫：</strong>在Supabase上配置，內建列級安全性（RLS）。</li>
+                        <li><strong>託管式認證：</strong>即用且安全的登入/註冊系統。</li>
+                        <li><strong>即時同步：</strong>CMS更新即時反映至前端。</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="card">
+                <h2 class="card-title">4. 包含服務與排除項目</h2>
+                <div class="subsection">
+                    <h3>✅ 包含項目：</h3>
+                    <ul>
+                        <li>如上所述的完整開發</li>
+                        <li>技術文件</li>
+                        <li><strong>支援保固：</strong>上線後30天內的錯誤修復</li>
+                    </ul>
+                </div>
+                <div class="subsection">
+                    <h3>❌ 明確排除項目：</h3>
+                    <ul class="excluded">
+                        <li>網域購買費用</li>
+                        <li>主機費用及/或Supabase Pro方案（每月€ 25）</li>
+                        <li>超出初始批次（100項）的商品新增</li>
+                        <li>上線30天後的例行維護</li>
+                        <li>第3節未描述的任何活動</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="card">
+                <h2 class="card-title">5. 投資與條件</h2>
+                <div class="price-box">
+                    <div class="price">€ 6,000.00</div>
+                    <div class="price-note">+ 加值稅（如適用）</div>
+                </div>
+                <h3>付款方式：</h3>
+                <div class="payment-grid">
+                    <div class="payment-item">
+                        <strong>€ 3,000</strong>
+                        <span>簽約時支付50%</span>
+                    </div>
+                    <div class="payment-item">
+                        <strong>€ 3,000</strong>
+                        <span>最終測試完成、上線前支付50%</span>
+                    </div>
+                </div>
+                <div class="highlight">
+                    <strong>交付時間：</strong>自簽約並支付訂金起，最長<strong>6週</strong>。
+                </div>
+            </div>
+
+            <div class="card">
+                <h2 class="card-title">6. 著作權、所有權與技術管理</h2>
+                <div class="subsection">
+                    <h3>6.1 著作權、程式碼所有權與交付</h3>
+                    <p>所開發的網站為Web Novis的原創作品，Web Novis擁有智慧財產權。完整原始碼將為客戶專屬所有。</p>
+                </div>
+                <div class="subsection">
+                    <h3>6.2 使用授權與客戶修改權</h3>
+                    <p>客戶擁有完整權利使用、修改及維護原始碼以供其業務使用。</p>
+                </div>
+                <div class="subsection">
+                    <h3>6.3 強制署名要求</h3>
+                    <p>客戶必須在頁尾保持以下可見內容：</p>
+                    <code>由 &lt;a href="https://www.webnovis.com"&gt;webnovis.com&lt;/a&gt; 創建</code>
+                </div>
+                <div class="subsection">
+                    <h3>6.4 技術管理與服務商變更</h3>
+                    <p>Web Novis將擔任網站的技術管理者。客戶可隨時更換服務商。</p>
+                </div>
+                <div class="subsection">
+                    <h3>6.5 暫停權利</h3>
+                    <p>若違反署名要求，Web Novis可在48小時通知後暫停網站服務。</p>
+                </div>
+                <div class="subsection">
+                    <h3>6.6 作品集權利</h3>
+                    <p>Web Novis保留在其專業作品集中展示本專案的權利。</p>
+                </div>
+            </div>
+
+            <div class="card">
+                <h2 class="card-title">7. 報價單接受</h2>
+                <p>簽署本文件即表示雙方已閱讀、理解並接受所有條款。</p>
+                <div class="signature-grid">
+                    <div class="signature-box">
+                        <h4>客戶方 [客戶公司名稱]</h4>
+                        <div class="signature-line">地點與日期：</div>
+                        <div class="signature-line">姓名：</div>
+                        <div class="signature-line">職位/角色：</div>
+                        <div class="signature-line">簽名：</div>
+                    </div>
+                    <div class="signature-box">
+                        <h4>Web Novis方</h4>
+                        <div class="signature-line">地點與日期：</div>
+                        <div class="signature-line">姓名：</div>
+                        <div class="signature-line">職位/角色：負責人/開發者</div>
+                        <div class="signature-line">簽名：</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <footer>
+            <p><strong>Web Novis</strong> — 客製化數位解決方案開發</p>
+            <p>webnovis.info@gmail.com | (+39) 380 264 7367</p>
+            <p>由 <a href="https://www.webnovis.com" target="_blank">webnovis.com</a> 創建</p>
+        </footer>
+    </div>
+
+    <script>
+        function setLang(lang) {
+            document.querySelectorAll('.lang-btn').forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+            document.querySelectorAll('[data-lang]').forEach(el => el.classList.remove('active'));
+            document.querySelector(`[data-lang="${lang}"]`).classList.add('active');
+            document.documentElement.lang = lang === 'zh' ? 'zh-TW' : lang;
+        }
+    </script>
+</body>
+</html>
