@@ -331,14 +331,30 @@
             .logo-img { height: 50px; }
             .price { font-size: 2.5rem; }
         }
+
+        @media print {
+            body { background: white; color: black; }
+            .lang-selector, header::before, .card::before, .price-box::before { display: none !important; }
+            .card, .price-box, header, .payment-item, .signature-box, .highlight, code {
+                background: none !important;
+                box-shadow: none !important;
+                color: black !important;
+                border: 1px solid #ddd !important;
+            }
+            .price, header h1 span, .payment-item strong, .subsection h3 {
+                -webkit-text-fill-color: black;
+                color: black;
+            }
+            a { text-decoration: underline; color: black; }
+        }
     </style>
 </head>
 <body>
 
-    <div class="lang-selector">
-        <button class="lang-btn active" onclick="setLang('it')">🇮🇹 Italiano</button>
-        <button class="lang-btn" onclick="setLang('en')">🇬🇧 English</button>
-        <button class="lang-btn" onclick="setLang('zh')">🇹🇼 繁體中文</button>
+    <div class="lang-selector" role="group" aria-label="Language selector">
+        <button class="lang-btn active" data-lang-btn="it" onclick="setLang('it')" aria-pressed="true">🇮🇹 Italiano</button>
+        <button class="lang-btn" data-lang-btn="en" onclick="setLang('en')" aria-pressed="false">🇬🇧 English</button>
+        <button class="lang-btn" data-lang-btn="zh" onclick="setLang('zh')" aria-pressed="false">🇹🇼 繁體中文</button>
     </div>
 
     <!-- ITALIAN VERSION -->
@@ -847,12 +863,36 @@
 
     <script>
         function setLang(lang) {
-            document.querySelectorAll('.lang-btn').forEach(btn => btn.classList.remove('active'));
-            event.target.classList.add('active');
-            document.querySelectorAll('[data-lang]').forEach(el => el.classList.remove('active'));
-            document.querySelector(`[data-lang="${lang}"]`).classList.add('active');
+            // Update buttons state
+            document.querySelectorAll('.lang-btn').forEach(btn => {
+                const isActive = btn.dataset.langBtn === lang;
+                btn.classList.toggle('active', isActive);
+                btn.setAttribute('aria-pressed', isActive);
+            });
+
+            // Update content visibility
+            document.querySelectorAll('[data-lang]').forEach(el => {
+                el.classList.toggle('active', el.dataset.lang === lang);
+            });
+
+            // Update document language
             document.documentElement.lang = lang === 'zh' ? 'zh-TW' : lang;
+
+            // Persist preference
+            try {
+                localStorage.setItem('wn-lang-pref', lang);
+            } catch (e) {
+                // Ignore storage errors (e.g. private mode)
+            }
         }
+
+        // Initialize from storage if available
+        try {
+            const savedLang = localStorage.getItem('wn-lang-pref');
+            if (savedLang) {
+                setLang(savedLang);
+            }
+        } catch (e) {}
     </script>
 </body>
 </html>
