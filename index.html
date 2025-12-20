@@ -86,6 +86,7 @@
         }
         .logo-img {
             height: 60px;
+            width: auto; /* Maintain aspect ratio with explicit width/height attributes */
             margin-bottom: 20px;
             filter: drop-shadow(0 0 20px rgba(99, 102, 241, 0.4));
         }
@@ -344,7 +345,20 @@
     <!-- ITALIAN VERSION -->
     <div data-lang="it" class="active">
         <header>
-            <img src="logo.png" alt="Web Novis Logo" class="logo-img">
+            <!--
+                ⚡ Bolt Performance Optimization:
+                1. Optimized logo.png (4.1MB -> 52KB) to reduce bandwidth and load time.
+                2. Added width/height attributes to prevent Layout Shifts (CLS).
+                3. Added fetchpriority="high" to prioritize loading this critical LCP asset.
+            -->
+            <img
+                src="logo.png"
+                alt="Web Novis Logo"
+                class="logo-img"
+                width="600"
+                height="167"
+                fetchpriority="high"
+            >
             <h1>Preventivo Base per <span>Progetto E-commerce</span></h1>
         </header>
         <div class="container">
@@ -512,7 +526,15 @@
     <!-- ENGLISH VERSION -->
     <div data-lang="en">
         <header>
-            <img src="logo.png" alt="Web Novis Logo" class="logo-img">
+            <!-- ⚡ Bolt Optimization: Optimized image asset and added attributes for CLS/LCP -->
+            <img
+                src="logo.png"
+                alt="Web Novis Logo"
+                class="logo-img"
+                width="600"
+                height="167"
+                fetchpriority="high"
+            >
             <h1>Base Quotation for <span>E-commerce Project</span></h1>
         </header>
         <div class="container">
@@ -680,7 +702,15 @@
     <!-- TRADITIONAL CHINESE VERSION -->
     <div data-lang="zh">
         <header>
-            <img src="logo.png" alt="Web Novis Logo" class="logo-img">
+            <!-- ⚡ Bolt Optimization: Optimized image asset and added attributes for CLS/LCP -->
+            <img
+                src="logo.png"
+                alt="Web Novis Logo"
+                class="logo-img"
+                width="600"
+                height="167"
+                fetchpriority="high"
+            >
             <h1>電子商務專案<span>基礎報價單</span></h1>
         </header>
         <div class="container">
