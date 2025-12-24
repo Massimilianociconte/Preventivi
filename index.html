@@ -323,6 +323,24 @@
             font-size: 1rem;
             margin: 20px 0 15px;
         }
+
+        @media print {
+            body { background: white; color: black; }
+            .container { max-width: 100%; padding: 0; }
+            .lang-selector, header::before, .card::before, .price-box::before { display: none; }
+            header { background: white; padding: 20px 0; border-bottom: 2px solid #333; }
+            .card { background: white; border: 1px solid #ddd; box-shadow: none; break-inside: avoid; margin-bottom: 20px; }
+            .card-title { color: black; border-bottom-color: #ccc; }
+            th { background: #f0f0f0; color: black; border-bottom-color: #ccc; }
+            td { color: #333; border-bottom-color: #eee; }
+            .price-box { background: white; border: 2px solid #000; box-shadow: none; color: black; }
+            .price, .price-note { color: black; }
+            .payment-item, .signature-box { background: white; border: 1px solid #ccc; color: black; }
+            .payment-item strong, .subsection h3 { background: none; -webkit-text-fill-color: initial; color: black; }
+            a { text-decoration: underline; color: black; }
+            footer { background: white; border-top: 1px solid #ccc; }
+            code { background: #f5f5f5; color: black; border: 1px solid #ccc; }
+        }
         
         @media (max-width: 768px) {
             .signature-grid { grid-template-columns: 1fr; }
@@ -335,10 +353,10 @@
 </head>
 <body>
 
-    <div class="lang-selector">
-        <button class="lang-btn active" onclick="setLang('it')">🇮🇹 Italiano</button>
-        <button class="lang-btn" onclick="setLang('en')">🇬🇧 English</button>
-        <button class="lang-btn" onclick="setLang('zh')">🇹🇼 繁體中文</button>
+    <div class="lang-selector" role="group" aria-label="Select Language">
+        <button class="lang-btn active" aria-pressed="true" onclick="setLang('it', this)">🇮🇹 Italiano</button>
+        <button class="lang-btn" aria-pressed="false" onclick="setLang('en', this)">🇬🇧 English</button>
+        <button class="lang-btn" aria-pressed="false" onclick="setLang('zh', this)">🇹🇼 繁體中文</button>
     </div>
 
     <!-- ITALIAN VERSION -->
@@ -505,7 +523,7 @@
         <footer>
             <p><strong>Web Novis</strong> — Sviluppo Soluzioni Digitali su Misura</p>
             <p>webnovis.info@gmail.com | (+39) 380 264 7367</p>
-            <p>Creato da <a href="https://www.webnovis.com" target="_blank">webnovis.com</a></p>
+            <p>Creato da <a href="https://www.webnovis.com" target="_blank" rel="noopener noreferrer">webnovis.com</a></p>
         </footer>
     </div>
 
@@ -673,7 +691,7 @@
         <footer>
             <p><strong>Web Novis</strong> — Custom Digital Solutions Development</p>
             <p>webnovis.info@gmail.com | (+39) 380 264 7367</p>
-            <p>Created by <a href="https://www.webnovis.com" target="_blank">webnovis.com</a></p>
+            <p>Created by <a href="https://www.webnovis.com" target="_blank" rel="noopener noreferrer">webnovis.com</a></p>
         </footer>
     </div>
 
@@ -841,14 +859,24 @@
         <footer>
             <p><strong>Web Novis</strong> — 客製化數位解決方案開發</p>
             <p>webnovis.info@gmail.com | (+39) 380 264 7367</p>
-            <p>由 <a href="https://www.webnovis.com" target="_blank">webnovis.com</a> 創建</p>
+            <p>由 <a href="https://www.webnovis.com" target="_blank" rel="noopener noreferrer">webnovis.com</a> 創建</p>
         </footer>
     </div>
 
     <script>
-        function setLang(lang) {
-            document.querySelectorAll('.lang-btn').forEach(btn => btn.classList.remove('active'));
-            event.target.classList.add('active');
+        function setLang(lang, btn) {
+            document.querySelectorAll('.lang-btn').forEach(b => {
+                b.classList.remove('active');
+                b.setAttribute('aria-pressed', 'false');
+            });
+
+            // Use passed button or find it (fallback for external calls if any)
+            const activeBtn = btn || document.querySelector(`.lang-btn[onclick*="${lang}"]`);
+            if (activeBtn) {
+                activeBtn.classList.add('active');
+                activeBtn.setAttribute('aria-pressed', 'true');
+            }
+
             document.querySelectorAll('[data-lang]').forEach(el => el.classList.remove('active'));
             document.querySelector(`[data-lang="${lang}"]`).classList.add('active');
             document.documentElement.lang = lang === 'zh' ? 'zh-TW' : lang;
