@@ -1,0 +1,3 @@
+## 2024-05-23 - Print Optimization for Dark Mode Sites
+**Learning:** Dark mode websites often rely heavily on CSS variables for colors (backgrounds, text, borders). When adding print styles, simply changing a few colors isn't enough. It's critical to override the *root* CSS variables within the `@media print` query to force a "light mode" palette (white backgrounds, black text, light grey borders) globally. This ensures that all components inheriting these variables (cards, tables, text) automatically adapt to a print-friendly format without needing to rewrite every single selector.
+**Action:** For dark-mode-first projects, always include a `@media print { :root { ... } }` block that inverts the color palette variables to high-contrast black-on-white.
