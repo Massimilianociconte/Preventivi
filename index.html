@@ -331,6 +331,30 @@
             .logo-img { height: 50px; }
             .price { font-size: 2.5rem; }
         }
+
+        @media print {
+            body { background: white !important; color: black !important; }
+            .lang-selector { display: none !important; }
+            .container { max-width: 100%; padding: 0; margin: 0; }
+            header, .card, footer, .payment-item, .signature-box, code, .highlight, .price-box {
+                background: white !important;
+                color: black !important;
+                box-shadow: none !important;
+                border: 1px solid #ddd !important;
+            }
+            header { padding: 20px 0; border: none !important; border-bottom: 2px solid #000 !important; }
+            header::before, .card::before, .price-box::before { display: none !important; }
+            h1, h2, h3, h4, .card-title, .price, strong, li, p, td, th {
+                color: black !important;
+                -webkit-text-fill-color: black !important;
+                background: none !important;
+            }
+            a { text-decoration: underline; color: black !important; }
+            .card { margin-bottom: 20px; break-inside: avoid; padding: 15px; border: none !important; }
+            .card-title { border-bottom: 1px solid #000; }
+            .signature-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+            .logo-img { filter: none !important; }
+        }
     </style>
 </head>
 <body>
