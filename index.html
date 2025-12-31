@@ -331,6 +331,75 @@
             .logo-img { height: 50px; }
             .price { font-size: 2.5rem; }
         }
+
+        @media print {
+            :root {
+                --primary: #000000 !important;
+                --primary-light: #000000 !important;
+                --primary-dark: #000000 !important;
+                --accent: #000000 !important;
+                --accent-light: #000000 !important;
+                --success: #000000 !important;
+                --error: #000000 !important;
+                --bg-dark: #ffffff !important;
+                --bg-card: #ffffff !important;
+                --bg-card-hover: #ffffff !important;
+                --text: #000000 !important;
+                --text-muted: #333333 !important;
+                --text-light: #555555 !important;
+                --border: #cccccc !important;
+                --gradient: none !important;
+                --glow: none !important;
+            }
+            body { background: white !important; color: black !important; }
+            .lang-selector, .lang-btn { display: none !important; }
+            header {
+                padding: 20px 0 !important;
+                background: none !important;
+                border-bottom: 2px solid #000 !important;
+                margin-bottom: 20px !important;
+            }
+            header::before { display: none !important; }
+            .card {
+                background: none !important;
+                border: 1px solid #000 !important;
+                box-shadow: none !important;
+                margin-bottom: 20px !important;
+                page-break-inside: avoid;
+            }
+            .card::before { display: none !important; }
+            /* Reset specific element styles for print */
+            th { background: #f0f0f0 !important; color: #000 !important; }
+            tr:hover { background: none !important; }
+
+            h1, h2, h3, h4, strong {
+                color: #000 !important;
+                background: none !important;
+                -webkit-text-fill-color: initial !important;
+            }
+            a { text-decoration: underline; color: #000 !important; }
+            .logo-img { filter: grayscale(100%) brightness(0) !important; }
+            .price-box {
+                background: #f0f0f0 !important;
+                border: 1px solid #000 !important;
+                color: #000 !important;
+                box-shadow: none !important;
+            }
+            .price, .price-note { color: #000 !important; }
+            .price-box::before { display: none !important; }
+            .payment-item, .signature-box {
+                background: none !important;
+                border: 1px solid #000 !important;
+                color: #000 !important;
+            }
+            footer {
+                background: none !important;
+                border-top: 1px solid #000 !important;
+                padding-top: 20px !important;
+            }
+            /* Ensure bullets and decorations are black */
+            li::before, .card-title::before { color: #000 !important; box-shadow: none !important; background: #000 !important; }
+        }
     </style>
 </head>
 <body>
