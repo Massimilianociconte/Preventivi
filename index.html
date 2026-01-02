@@ -331,6 +331,70 @@
             .logo-img { height: 50px; }
             .price { font-size: 2.5rem; }
         }
+
+        @media print {
+            body {
+                background-color: white !important;
+                color: black !important;
+                -webkit-print-color-adjust: exact;
+            }
+
+            /* Hide non-print elements */
+            .lang-selector,
+            header::before,
+            .card::before,
+            .price-box::before {
+                display: none !important;
+            }
+
+            /* Reset container */
+            .container {
+                max-width: 100% !important;
+                padding: 0 !important;
+                margin: 0 !important;
+            }
+
+            /* High contrast for text */
+            h1, h2, h3, h4, p, li, td, th, span, div, strong, b {
+                color: #000000 !important;
+                text-shadow: none !important;
+            }
+
+            /* Handle gradients and backgrounds */
+            header, .card, .price-box, .payment-item, .signature-box, footer, .highlight {
+                background: #ffffff !important;
+                background-image: none !important;
+                box-shadow: none !important;
+                border: 1px solid #dddddd !important;
+            }
+
+            /* Specific text overrides for gradient text */
+            h1 span,
+            .card-title,
+            .payment-item strong,
+            .subsection h3,
+            footer a {
+                background: none !important;
+                -webkit-text-fill-color: initial !important;
+                color: #000000 !important;
+            }
+
+            /* Logo inversion for dark logo on white paper */
+            .logo-img {
+                filter: invert(1) grayscale(100%) !important;
+            }
+
+            /* Links */
+            a {
+                text-decoration: underline !important;
+                color: #000000 !important;
+            }
+
+            /* Page breaks */
+            .card, .payment-grid, .signature-grid {
+                break-inside: avoid;
+            }
+        }
     </style>
 </head>
 <body>
