@@ -331,6 +331,38 @@
             .logo-img { height: 50px; }
             .price { font-size: 2.5rem; }
         }
+
+        @media print {
+            :root {
+                --bg-dark: #ffffff !important;
+                --bg-card: #ffffff !important;
+                --bg-card-hover: #ffffff !important;
+                --text: #000000 !important;
+                --text-muted: #333333 !important;
+                --border: #cccccc !important;
+                --gradient: none !important;
+                --glow: none !important;
+            }
+            body { background: white !important; color: black !important; }
+            .lang-selector, header::before, .card::before, .price-box::before { display: none !important; }
+            .card, .price-box, .payment-item, .signature-box, code {
+                border: 1px solid #cccccc !important;
+                background: white !important;
+                box-shadow: none !important;
+                break-inside: avoid;
+            }
+            .logo-img { filter: invert(1); }
+            header h1 span, .subsection h3, .payment-item strong, footer a {
+                background: none !important;
+                -webkit-text-fill-color: black !important;
+                color: black !important;
+            }
+            .price, .price-note { color: black !important; }
+            .highlight { background: #f5f5f5 !important; border-left: 3px solid #000 !important; }
+            .highlight strong { color: #000 !important; }
+            a { text-decoration: underline; color: black !important; }
+            li::before { color: black !important; }
+        }
     </style>
 </head>
 <body>
@@ -505,7 +537,7 @@
         <footer>
             <p><strong>Web Novis</strong> — Sviluppo Soluzioni Digitali su Misura</p>
             <p>webnovis.info@gmail.com | (+39) 380 264 7367</p>
-            <p>Creato da <a href="https://www.webnovis.com" target="_blank">webnovis.com</a></p>
+            <p>Creato da <a href="https://www.webnovis.com" target="_blank" rel="noopener noreferrer">webnovis.com</a></p>
         </footer>
     </div>
 
@@ -673,7 +705,7 @@
         <footer>
             <p><strong>Web Novis</strong> — Custom Digital Solutions Development</p>
             <p>webnovis.info@gmail.com | (+39) 380 264 7367</p>
-            <p>Created by <a href="https://www.webnovis.com" target="_blank">webnovis.com</a></p>
+            <p>Created by <a href="https://www.webnovis.com" target="_blank" rel="noopener noreferrer">webnovis.com</a></p>
         </footer>
     </div>
 
@@ -841,7 +873,7 @@
         <footer>
             <p><strong>Web Novis</strong> — 客製化數位解決方案開發</p>
             <p>webnovis.info@gmail.com | (+39) 380 264 7367</p>
-            <p>由 <a href="https://www.webnovis.com" target="_blank">webnovis.com</a> 創建</p>
+            <p>由 <a href="https://www.webnovis.com" target="_blank" rel="noopener noreferrer">webnovis.com</a> 創建</p>
         </footer>
     </div>
 
