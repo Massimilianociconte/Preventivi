@@ -1,0 +1,3 @@
+## 2024-05-23 - Accessibility in Single-File SPAs
+**Learning:** In simple "single file" websites that act like SPAs (using `display: none` to toggle content), screen readers can get confused if the state changes aren't explicitly announced or managed via ARIA attributes. Relying on `onclick` and visual classes like `.active` is insufficient.
+**Action:** Always include `aria-pressed` or `aria-current` on toggle buttons and ensure the `onclick` handler manages these attributes explicitly. Also, persist user preference (like language) to avoid "resetting" the experience on reload, which can be disorienting.
