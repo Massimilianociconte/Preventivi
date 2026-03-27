@@ -331,6 +331,103 @@
             .logo-img { height: 50px; }
             .price { font-size: 2.5rem; }
         }
+
+        @media print {
+            :root {
+                --bg-dark: #ffffff;
+                --bg-card: #ffffff;
+                --bg-card-hover: #ffffff;
+                --text: #000000;
+                --text-muted: #333333;
+                --text-light: #555555;
+                --border: #cccccc;
+                --glow: none;
+                --primary: #000000;
+                --primary-light: #333333;
+                --primary-dark: #000000;
+                --accent: #000000;
+                --accent-light: #333333;
+                --success: #000000;
+                --error: #000000;
+                --gradient: linear-gradient(to right, #000, #000);
+                --gradient-accent: linear-gradient(to right, #000, #000);
+            }
+            body {
+                background: white;
+                color: black;
+            }
+            .container {
+                max-width: 100%;
+                padding: 0;
+                margin: 0;
+            }
+            .lang-selector,
+            header::before,
+            .card::before,
+            .price-box::before,
+            .card-title::before {
+                display: none !important;
+            }
+            header {
+                background: white;
+                border-bottom: 2px solid #000;
+                padding: 20px 0;
+            }
+            header h1 span {
+                background: none;
+                -webkit-text-fill-color: black;
+                color: black;
+            }
+            .card {
+                box-shadow: none;
+                border: 1px solid #ddd;
+                break-inside: avoid;
+                padding: 20px 0;
+                border: none;
+                border-bottom: 1px solid #eee;
+            }
+            .card-title {
+                border-bottom: 2px solid #000;
+                padding-bottom: 10px;
+            }
+            .price-box {
+                background: white;
+                border: 3px solid #000;
+                color: black;
+                box-shadow: none;
+            }
+            .price, .price-note, .payment-item strong, .payment-item span {
+                color: black !important;
+                background: none !important;
+                -webkit-text-fill-color: black !important;
+            }
+            .payment-item {
+                border: 1px solid #000;
+                box-shadow: none;
+            }
+            .signature-box {
+                border: 1px solid #000;
+            }
+            a {
+                color: black;
+                text-decoration: underline;
+            }
+            th {
+                background-color: #f0f0f0 !important;
+                color: black !important;
+                border-bottom: 1px solid #000;
+            }
+            .highlight {
+                background: #f9f9f9;
+                border-left: 3px solid #000;
+            }
+            .highlight strong {
+                color: black;
+            }
+            li::before {
+                color: black;
+            }
+        }
     </style>
 </head>
 <body>
@@ -505,7 +602,7 @@
         <footer>
             <p><strong>Web Novis</strong> — Sviluppo Soluzioni Digitali su Misura</p>
             <p>webnovis.info@gmail.com | (+39) 380 264 7367</p>
-            <p>Creato da <a href="https://www.webnovis.com" target="_blank">webnovis.com</a></p>
+            <p>Creato da <a href="https://www.webnovis.com" target="_blank" rel="noopener noreferrer">webnovis.com</a></p>
         </footer>
     </div>
 
@@ -673,7 +770,7 @@
         <footer>
             <p><strong>Web Novis</strong> — Custom Digital Solutions Development</p>
             <p>webnovis.info@gmail.com | (+39) 380 264 7367</p>
-            <p>Created by <a href="https://www.webnovis.com" target="_blank">webnovis.com</a></p>
+            <p>Created by <a href="https://www.webnovis.com" target="_blank" rel="noopener noreferrer">webnovis.com</a></p>
         </footer>
     </div>
 
@@ -841,7 +938,7 @@
         <footer>
             <p><strong>Web Novis</strong> — 客製化數位解決方案開發</p>
             <p>webnovis.info@gmail.com | (+39) 380 264 7367</p>
-            <p>由 <a href="https://www.webnovis.com" target="_blank">webnovis.com</a> 創建</p>
+            <p>由 <a href="https://www.webnovis.com" target="_blank" rel="noopener noreferrer">webnovis.com</a> 創建</p>
         </footer>
     </div>
 
