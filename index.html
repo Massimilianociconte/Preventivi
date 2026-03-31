@@ -331,14 +331,58 @@
             .logo-img { height: 50px; }
             .price { font-size: 2.5rem; }
         }
+
+        @media print {
+            :root {
+                --bg-dark: #ffffff !important;
+                --bg-card: #ffffff !important;
+                --text: #000000 !important;
+                --text-muted: #333333 !important;
+                --border: #dddddd !important;
+                --glow: none !important;
+                --bg-card-hover: #ffffff !important;
+            }
+            body {
+                background-color: white !important;
+                color: black !important;
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+            .lang-selector, header::before, .card::before, .price-box::before { display: none !important; }
+            /* Reset all backgrounds to white/transparent for print generally */
+            .card, .payment-item, .signature-box, footer, table th, tr, td {
+                background: white !important;
+                background-color: white !important;
+                box-shadow: none !important;
+                border: 1px solid #ddd !important;
+                color: black !important;
+            }
+            /* Ensure text is black */
+            p, h1, h2, h3, h4, li, span, strong, div { color: black !important; }
+
+            /* Exceptions for Price Box */
+            .price-box {
+                 background: var(--gradient) !important;
+                 -webkit-print-color-adjust: exact !important;
+                 print-color-adjust: exact !important;
+            }
+            .price-box * { color: white !important; }
+            .price { color: white !important; text-shadow: 0 1px 2px rgba(0,0,0,0.2); }
+            .logo-img { filter: none !important; }
+            a { text-decoration: underline; color: var(--primary-dark) !important; }
+            p, li, td, h1, h2, h3, h4, span { color: black !important; }
+            .price-note { color: rgba(255,255,255,0.9) !important; } /* Keep price note white on the colored box */
+            /* Ensure price box text is readable if it keeps gradient */
+            .price-box * { color: white !important; }
+        }
     </style>
 </head>
 <body>
 
-    <div class="lang-selector">
-        <button class="lang-btn active" onclick="setLang('it')">🇮🇹 Italiano</button>
-        <button class="lang-btn" onclick="setLang('en')">🇬🇧 English</button>
-        <button class="lang-btn" onclick="setLang('zh')">🇹🇼 繁體中文</button>
+    <div class="lang-selector" role="group" aria-label="Language selection">
+        <button class="lang-btn active" onclick="setLang('it', this)" aria-pressed="true">🇮🇹 Italiano</button>
+        <button class="lang-btn" onclick="setLang('en', this)" aria-pressed="false">🇬🇧 English</button>
+        <button class="lang-btn" onclick="setLang('zh', this)" aria-pressed="false">🇹🇼 繁體中文</button>
     </div>
 
     <!-- ITALIAN VERSION -->
@@ -505,7 +549,7 @@
         <footer>
             <p><strong>Web Novis</strong> — Sviluppo Soluzioni Digitali su Misura</p>
             <p>webnovis.info@gmail.com | (+39) 380 264 7367</p>
-            <p>Creato da <a href="https://www.webnovis.com" target="_blank">webnovis.com</a></p>
+            <p>Creato da <a href="https://www.webnovis.com" target="_blank" rel="noopener noreferrer">webnovis.com</a></p>
         </footer>
     </div>
 
@@ -673,7 +717,7 @@
         <footer>
             <p><strong>Web Novis</strong> — Custom Digital Solutions Development</p>
             <p>webnovis.info@gmail.com | (+39) 380 264 7367</p>
-            <p>Created by <a href="https://www.webnovis.com" target="_blank">webnovis.com</a></p>
+            <p>Created by <a href="https://www.webnovis.com" target="_blank" rel="noopener noreferrer">webnovis.com</a></p>
         </footer>
     </div>
 
@@ -841,14 +885,33 @@
         <footer>
             <p><strong>Web Novis</strong> — 客製化數位解決方案開發</p>
             <p>webnovis.info@gmail.com | (+39) 380 264 7367</p>
-            <p>由 <a href="https://www.webnovis.com" target="_blank">webnovis.com</a> 創建</p>
+            <p>由 <a href="https://www.webnovis.com" target="_blank" rel="noopener noreferrer">webnovis.com</a> 創建</p>
         </footer>
     </div>
 
     <script>
-        function setLang(lang) {
-            document.querySelectorAll('.lang-btn').forEach(btn => btn.classList.remove('active'));
-            event.target.classList.add('active');
+        function setLang(lang, btn) {
+            // Update buttons
+            document.querySelectorAll('.lang-btn').forEach(b => {
+                b.classList.remove('active');
+                b.setAttribute('aria-pressed', 'false');
+            });
+
+            // If btn is provided (clicked), use it. Otherwise, find by lang (if we had state persistence)
+            if (btn) {
+                btn.classList.add('active');
+                btn.setAttribute('aria-pressed', 'true');
+            } else {
+                 // Fallback for initial state or programmatic calls not via click
+                 // (Though current usage is always via click)
+                 const targetBtn = document.querySelector(`.lang-btn[onclick*="'${lang}'"]`);
+                 if(targetBtn) {
+                     targetBtn.classList.add('active');
+                     targetBtn.setAttribute('aria-pressed', 'true');
+                 }
+            }
+
+            // Update content
             document.querySelectorAll('[data-lang]').forEach(el => el.classList.remove('active'));
             document.querySelector(`[data-lang="${lang}"]`).classList.add('active');
             document.documentElement.lang = lang === 'zh' ? 'zh-TW' : lang;
