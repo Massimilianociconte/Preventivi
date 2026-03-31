@@ -1,0 +1,3 @@
+## 2024-05-22 - Language Selector Accessibility
+**Learning:** When implementing in-page language switching using buttons, visual indication (color) is insufficient for screen readers. While `role="tablist"` is semantically precise for view switching, adding `aria-pressed` to buttons in a group provides a low-overhead, immediately effective way to communicate state.
+**Action:** Always ensure "active" classes are paired with `aria-pressed`, `aria-checked`, or `aria-selected` attributes.

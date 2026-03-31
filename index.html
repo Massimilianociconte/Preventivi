@@ -62,6 +62,7 @@
         }
         .lang-btn:hover { background: var(--bg-card-hover); color: var(--text); }
         .lang-btn.active { background: var(--gradient); color: white; }
+        .lang-btn:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
         
         /* Header */
         header {
@@ -335,10 +336,10 @@
 </head>
 <body>
 
-    <div class="lang-selector">
-        <button class="lang-btn active" onclick="setLang('it')">🇮🇹 Italiano</button>
-        <button class="lang-btn" onclick="setLang('en')">🇬🇧 English</button>
-        <button class="lang-btn" onclick="setLang('zh')">🇹🇼 繁體中文</button>
+    <div class="lang-selector" role="group" aria-label="Select language">
+        <button class="lang-btn active" aria-pressed="true" onclick="setLang('it', this)">🇮🇹 Italiano</button>
+        <button class="lang-btn" aria-pressed="false" onclick="setLang('en', this)">🇬🇧 English</button>
+        <button class="lang-btn" aria-pressed="false" onclick="setLang('zh', this)">🇹🇼 繁體中文</button>
     </div>
 
     <!-- ITALIAN VERSION -->
@@ -846,12 +847,32 @@
     </div>
 
     <script>
-        function setLang(lang) {
-            document.querySelectorAll('.lang-btn').forEach(btn => btn.classList.remove('active'));
-            event.target.classList.add('active');
+        const titles = {
+            'it': 'Preventivo E-commerce - Web Novis',
+            'en': 'E-commerce Quotation - Web Novis',
+            'zh': '電子商務報價單 - Web Novis'
+        };
+
+        function setLang(lang, btn) {
+            // Update buttons state
+            document.querySelectorAll('.lang-btn').forEach(b => {
+                b.classList.remove('active');
+                b.setAttribute('aria-pressed', 'false');
+            });
+
+            // If button passed (click), use it. Otherwise find by index/logic (not needed here yet)
+            if (btn) {
+                btn.classList.add('active');
+                btn.setAttribute('aria-pressed', 'true');
+            }
+
+            // Show selected content
             document.querySelectorAll('[data-lang]').forEach(el => el.classList.remove('active'));
             document.querySelector(`[data-lang="${lang}"]`).classList.add('active');
+
+            // Update document metadata
             document.documentElement.lang = lang === 'zh' ? 'zh-TW' : lang;
+            document.title = titles[lang] || titles['it'];
         }
     </script>
 </body>
