@@ -86,6 +86,7 @@
         }
         .logo-img {
             height: 60px;
+            width: auto;
             margin-bottom: 20px;
             filter: drop-shadow(0 0 20px rgba(99, 102, 241, 0.4));
         }
@@ -331,14 +332,62 @@
             .logo-img { height: 50px; }
             .price { font-size: 2.5rem; }
         }
+
+        @media print {
+            :root {
+                --bg-dark: #ffffff;
+                --bg-card: #ffffff;
+                --text: #000000;
+                --text-muted: #333333;
+                --border: #dddddd;
+            }
+            *, *::before, *::after {
+                background: transparent !important;
+                color: #000 !important;
+                box-shadow: none !important;
+                text-shadow: none !important;
+            }
+            html, body {
+                background: white !important;
+                color: black !important;
+            }
+            .lang-selector { display: none !important; }
+
+            .card, .payment-item, .signature-box, .highlight, .price-box, header, footer {
+                background: white !important;
+                color: black !important;
+                border: 1px solid #ccc !important;
+                box-shadow: none !important;
+                break-inside: avoid;
+            }
+
+            header h1 span, .payment-item strong, .subsection h3, footer a {
+                background: none !important;
+                -webkit-text-fill-color: black !important;
+                color: black !important;
+                -webkit-background-clip: border-box !important;
+            }
+
+            th {
+                background: #f3f4f6 !important;
+                color: black !important;
+                border-bottom: 2px solid #ccc !important;
+            }
+
+            a { text-decoration: underline !important; color: black !important; }
+
+            .logo-img { filter: invert(1) !important; }
+
+            header::before, .card::before, .price-box::before, .card-title::before { display: none !important; }
+        }
     </style>
 </head>
 <body>
 
-    <div class="lang-selector">
-        <button class="lang-btn active" onclick="setLang('it')">🇮🇹 Italiano</button>
-        <button class="lang-btn" onclick="setLang('en')">🇬🇧 English</button>
-        <button class="lang-btn" onclick="setLang('zh')">🇹🇼 繁體中文</button>
+    <div class="lang-selector" role="group" aria-label="Language selector">
+        <button class="lang-btn active" onclick="setLang('it', this)" aria-pressed="true">🇮🇹 Italiano</button>
+        <button class="lang-btn" onclick="setLang('en', this)" aria-pressed="false">🇬🇧 English</button>
+        <button class="lang-btn" onclick="setLang('zh', this)" aria-pressed="false">🇹🇼 繁體中文</button>
     </div>
 
     <!-- ITALIAN VERSION -->
@@ -505,7 +554,7 @@
         <footer>
             <p><strong>Web Novis</strong> — Sviluppo Soluzioni Digitali su Misura</p>
             <p>webnovis.info@gmail.com | (+39) 380 264 7367</p>
-            <p>Creato da <a href="https://www.webnovis.com" target="_blank">webnovis.com</a></p>
+            <p>Creato da <a href="https://www.webnovis.com" target="_blank" rel="noopener noreferrer">webnovis.com</a></p>
         </footer>
     </div>
 
@@ -673,7 +722,7 @@
         <footer>
             <p><strong>Web Novis</strong> — Custom Digital Solutions Development</p>
             <p>webnovis.info@gmail.com | (+39) 380 264 7367</p>
-            <p>Created by <a href="https://www.webnovis.com" target="_blank">webnovis.com</a></p>
+            <p>Created by <a href="https://www.webnovis.com" target="_blank" rel="noopener noreferrer">webnovis.com</a></p>
         </footer>
     </div>
 
@@ -841,14 +890,21 @@
         <footer>
             <p><strong>Web Novis</strong> — 客製化數位解決方案開發</p>
             <p>webnovis.info@gmail.com | (+39) 380 264 7367</p>
-            <p>由 <a href="https://www.webnovis.com" target="_blank">webnovis.com</a> 創建</p>
+            <p>由 <a href="https://www.webnovis.com" target="_blank" rel="noopener noreferrer">webnovis.com</a> 創建</p>
         </footer>
     </div>
 
     <script>
-        function setLang(lang) {
-            document.querySelectorAll('.lang-btn').forEach(btn => btn.classList.remove('active'));
-            event.target.classList.add('active');
+        function setLang(lang, btn) {
+            // Update buttons state
+            document.querySelectorAll('.lang-btn').forEach(b => {
+                b.classList.remove('active');
+                b.setAttribute('aria-pressed', 'false');
+            });
+            btn.classList.add('active');
+            btn.setAttribute('aria-pressed', 'true');
+
+            // Switch content
             document.querySelectorAll('[data-lang]').forEach(el => el.classList.remove('active'));
             document.querySelector(`[data-lang="${lang}"]`).classList.add('active');
             document.documentElement.lang = lang === 'zh' ? 'zh-TW' : lang;
