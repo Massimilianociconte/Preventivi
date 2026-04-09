@@ -4,6 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Preventivo E-commerce - Web Novis</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Noto+Sans+TC:wght@300;400;500;700&display=swap" rel="stylesheet">
     <style>
         :root {
@@ -336,15 +338,15 @@
 <body>
 
     <div class="lang-selector">
-        <button class="lang-btn active" onclick="setLang('it')">🇮🇹 Italiano</button>
-        <button class="lang-btn" onclick="setLang('en')">🇬🇧 English</button>
-        <button class="lang-btn" onclick="setLang('zh')">🇹🇼 繁體中文</button>
+        <button class="lang-btn active" onclick="setLang('it', this)">🇮🇹 Italiano</button>
+        <button class="lang-btn" onclick="setLang('en', this)">🇬🇧 English</button>
+        <button class="lang-btn" onclick="setLang('zh', this)">🇹🇼 繁體中文</button>
     </div>
 
     <!-- ITALIAN VERSION -->
     <div data-lang="it" class="active">
         <header>
-            <img src="logo.png" alt="Web Novis Logo" class="logo-img">
+            <img src="logo.png" alt="Web Novis Logo" class="logo-img" width="215" height="60">
             <h1>Preventivo Base per <span>Progetto E-commerce</span></h1>
         </header>
         <div class="container">
@@ -512,7 +514,7 @@
     <!-- ENGLISH VERSION -->
     <div data-lang="en">
         <header>
-            <img src="logo.png" alt="Web Novis Logo" class="logo-img">
+            <img src="logo.png" alt="Web Novis Logo" class="logo-img" width="215" height="60">
             <h1>Base Quotation for <span>E-commerce Project</span></h1>
         </header>
         <div class="container">
@@ -680,7 +682,7 @@
     <!-- TRADITIONAL CHINESE VERSION -->
     <div data-lang="zh">
         <header>
-            <img src="logo.png" alt="Web Novis Logo" class="logo-img">
+            <img src="logo.png" alt="Web Novis Logo" class="logo-img" width="215" height="60">
             <h1>電子商務專案<span>基礎報價單</span></h1>
         </header>
         <div class="container">
@@ -846,9 +848,9 @@
     </div>
 
     <script>
-        function setLang(lang) {
+        function setLang(lang, btn) {
             document.querySelectorAll('.lang-btn').forEach(btn => btn.classList.remove('active'));
-            event.target.classList.add('active');
+            if (btn) btn.classList.add('active');
             document.querySelectorAll('[data-lang]').forEach(el => el.classList.remove('active'));
             document.querySelector(`[data-lang="${lang}"]`).classList.add('active');
             document.documentElement.lang = lang === 'zh' ? 'zh-TW' : lang;
